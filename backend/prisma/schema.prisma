@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model VisitPlan {
+  id               String   @id @default(uuid())
+  name             String   @db.VarChar(100)
+  destinationId    String   @map("destination_id") @db.VarChar(100)
+  destinationName  String   @map("destination_name") @db.VarChar(150)
+  visitDate        String   @map("visit_date") @db.VarChar(10)
+  participantCount Int      @map("participant_count")
+  isCompleted      Boolean  @default(false) @map("is_completed")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("visit_plans")
+}
