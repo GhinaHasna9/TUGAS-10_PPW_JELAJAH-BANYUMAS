@@ -1,17 +1,20 @@
-### REST Client (VS Code) — jalankan backend pada http://localhost:3000
+
+### REST Client (VS Code)
+### Jalankan backend pada http://localhost:3000
+
 @baseUrl = http://localhost:3000
+@planId = 4c42be59-826c-4f2e-b6d7-1477c6df6b95
 @missingId = 00000000-0000-4000-8000-000000000000
 
 ### 1. GET semua data (200)
 GET {{baseUrl}}/visit-plans
 
 ### 2. POST tambah data (201)
-# @name createPlan
 POST {{baseUrl}}/visit-plans
 Content-Type: application/json
 
 {
-  "name": "Liburan Akhir Pekan",
+  "name": "Liburan Akhir Pekan Baru",
   "destinationId": "baturraden",
   "destinationName": "Lokawisata Baturraden",
   "visitDate": "2027-01-20",
@@ -19,15 +22,16 @@ Content-Type: application/json
   "isCompleted": false
 }
 
-### 3. GET satu data (200) — jalankan POST di atas terlebih dahulu
-GET {{baseUrl}}/visit-plans/{{createPlan.response.body.$.id}}
+### 3. GET satu data (200)
+### Ganti @planId dengan ID dari hasil POST nomor 2
+GET {{baseUrl}}/visit-plans/{{planId}}
 
-### 4. POST duplikat (409 Conflict) — jalankan sebelum PATCH/DELETE
+### 4. POST duplikat (409 Conflict)
 POST {{baseUrl}}/visit-plans
 Content-Type: application/json
 
 {
-  "name": "Liburan Akhir Pekan",
+  "name": "Liburan Akhir Pekan Baru",
   "destinationId": "baturraden",
   "destinationName": "Lokawisata Baturraden",
   "visitDate": "2027-01-20",
@@ -36,7 +40,7 @@ Content-Type: application/json
 }
 
 ### 5. PATCH edit data (200)
-PATCH {{baseUrl}}/visit-plans/{{createPlan.response.body.$.id}}
+PATCH {{baseUrl}}/visit-plans/{{planId}}
 Content-Type: application/json
 
 {
@@ -59,13 +63,13 @@ Content-Type: application/json
 }
 
 ### 7. DELETE hapus data (200)
-DELETE {{baseUrl}}/visit-plans/{{createPlan.response.body.$.id}}
+DELETE {{baseUrl}}/visit-plans/{{planId}}
 
 ### 8. GET ID tidak ada (404 Not Found)
 GET {{baseUrl}}/visit-plans/{{missingId}}
 
-### 9. GET statistik rencana kunjungan (200) — query lanjutan count & aggregate
+### 9. GET statistik rencana kunjungan (200)
 GET {{baseUrl}}/visit-plans/stats
 
-### 10. GET filter rencana kunjungan (200) — query lanjutan where
+### 10. GET filter rencana kunjungan (200)
 GET {{baseUrl}}/visit-plans/filter?destinationId=baturraden&isCompleted=false
